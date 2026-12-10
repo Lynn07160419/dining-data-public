@@ -1,0 +1,18 @@
+[Unit]
+Description=Info Hub Web Application
+After=network.target
+
+[Service]
+Type=simple
+User=infohub
+Group=infohub
+WorkingDirectory=/var/www/info-hub
+Environment=NODE_ENV=production
+Environment=INFO_HUB_DATA_DIR=/var/lib/info-hub
+ExecStart=/usr/bin/node /var/www/info-hub/server/gateway.mjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

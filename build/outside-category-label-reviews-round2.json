@@ -1,0 +1,2071 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-06",
+  "principle": "只按常见、代表性主产品或主要菜式判断；少见变体、附带小菜和可选蘸料不改变类别口味。能确认多个主要吃法时保留多个；需要时将口味与汤汁放入同一做法。",
+  "sources": {
+    "sichuan": "https://www.mztoday.gov.cn/show/32191.html",
+    "hunan": "https://sdaj.hunan.gov.cn/sdaj/ggfw/hnts/msmr/202105/t20210510_16528130.html",
+    "hunan_hot_soup": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/40483.pdf#page=6",
+    "northeast": "https://www.nhc.gov.cn/sps/c100088/202301/f01895a06c5349ef999f25da833c166d/files/1732844467736_68919.pdf#page=26",
+    "shanghai": "https://www.shanghai.gov.cn/nw4411/20240206/0ed8579e55f943899c611d3829b82995.html",
+    "shandong": "https://www.sdxc.gov.cn/whql/whcc/202603/t20260319_17554429.htm",
+    "shandong_light": "https://www.yantai.gov.cn/cms_files/jcms1/web1/site/attach/0/e9b5e23a2d06407f9c7eb68ffd4d3f5c.pdf#page=12",
+    "regional": "https://www.nia.gov.cn/2022cn/files/basic-html/page29.html",
+    "northwest": "https://oa.yfyunchengqu.gov.cn/info/2000382153",
+    "xinjiang": "https://www.xjcbcr.gov.cn/xjcbcr/c115503/202605/f4371b7bd6b24d9896d8664379b0e0f2.shtml",
+    "yunnan": "https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf#page=17",
+    "guizhou": "https://www.yp.gov.cn/contents/2025/12/25/receive-25f1bf94-8bd3-4b8a-bb7e-bbee545262e5.html",
+    "hubei": "https://swt.hubei.gov.cn/stdt/mtjj/202611/t20261106_6071785.shtml",
+    "jiangxi": "https://dbba.sacinfo.org.cn/attachment/downloadStdFile?pk=a3886549a9496a5a9cdcadb8547a2b32c37357fe38273058c518b4fb6d33cc65#page=6",
+    "fujian": "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/fwyfzc/mcpx/202006/t20200602_5289354.htm",
+    "hakka": "https://www.dabu.gov.cn/dply/kjms/content/mpost_2207259.html",
+    "anhui": "https://hnzx.gov.cn/2025/02-06/4347838.html",
+    "taiwan": "https://tb.huaian.gov.cn/col/12745_842744/content/17645184/1766389698711l0qkF9rh.html",
+    "taiwan_menu": "https://www.fjtb.gov.cn/news/202610/t20261019_12818749.htm",
+    "teahouse": "https://www.szzx.gov.cn/szzx/zxzt/szkss/content/post_1239182.html",
+    "lamb_pot": "https://nynct.fujian.gov.cn/ztzl/fsfsfnyp/202512/t20251202_7041344.htm",
+    "seafood_pot": "https://whlyj.yantai.gov.cn/col/col42216/art/2026/art_ae3f0fb237bf48c0a02266b0a3d5de5c.html",
+    "hot_chicken": "https://sport.hebei.gov.cn/m/view.php?aid=30340",
+    "hot_frog": "https://www.dg.gov.cn/attachment/0/310/310708/4324304.pdf#page=4",
+    "chinese_barbecue": "https://ws.zibo.gov.cn/art/2023/4/19/art_1338_2695288.html",
+    "bbq_menu": "https://img1.wsimg.com/blobby/go/0869cc7a-2b98-4f32-8c44-c6c0c3a783bc/Kochi_Menu_%E4%B8%AD%E6%96%87_01012026-2.pdf#page=3",
+    "japan_barbecue": "https://pdf.dfcfw.com/pdf/H3_AP202601091816878760_1.pdf?1767974728000.pdf=#page=5",
+    "dry_pot": "https://dxs.moe.gov.cn/zx/a/xyh_xyh_xndx/210513/1696219.shtml",
+    "iron_stew": "https://www.suihua.gov.cn/sh/bmdt/202412/199219/files/4.%E7%BB%A5%E5%8C%96%E7%89%B9%E8%89%B2%E5%B0%8F%E5%90%83%20%E6%9C%9B%E5%A5%8E%E9%93%81%E9%94%85%E7%82%96.pdf#page=6",
+    "crab_pot": "https://www.sohu.com/a/252141990_107373",
+    "casserole_soup": "https://www.qb.gd.gov.cn/ztzl/2021ycsf/xwdt/content/post_986903.html",
+    "casserole_dry": "https://sw.wuhan.gov.cn/xwdt/mtbd/202508/t20250804_2628587.shtml",
+    "claypot_rice": "https://igz.gzwxb.gov.cn/context/contextId/207327",
+    "pig_trotter_rice": "https://shidian.gov.cn/info/1111/3846343.htm",
+    "curry": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/35_5_kanagawa.html",
+    "knife_noodle": "https://www.dt.gov.cn/english/dining/202501/20ca0a87b3324e66911ebedcc1642342.shtml",
+    "fried_sauce": "https://www.bjfsh.gov.cn/ztzx/2024/fsctfy/",
+    "henan_noodle": "https://www.ruzhou.gov.cn/contents/37780/503232.html",
+    "saozi_spicy": "https://swj.baoji.gov.cn/col788/col795/swdtt/202605/t20260522_1272129.html",
+    "saozi_light": "https://us.china-embassy.gov.cn/zggs/202210/t20221012_10782559.htm",
+    "cold_noodle": "https://www.yiyang.gov.cn/yiyang/1/6/13/content_2170673.html",
+    "guilin": "https://epaper.guilinlife.com/glrbh5/glrb/20260416/Page01BC.htm",
+    "rice_noodle": "https://nmfsj.moa.gov.cn/xwzx_25646/ywjj/201809/t20180913_6157258.htm",
+    "meat_rice_noodle": "https://www.yp.gov.cn/contents/2024/02/29/receive-d5b7034f-d798-45ac-85f6-9a4018f08cc0.html",
+    "liangpi": "https://sxwjw.shaanxi.gov.cn/hdjl/dczj/202511/P020251103589745415792.pdf#page=5",
+    "dumpling": "https://www.neac.gov.cn/seac/c103391/202301/1160441.shtml",
+    "dim_sum": "https://www.gdwsw.gov.cn/dt/content/post_30412.html",
+    "meat_bun": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f1b29e1774c04ec690cdab178e18f8ba",
+    "jianbing": "https://www.csair.com/cn/czadscale/201707/tianjin.pdf#page=16",
+    "pizza": "https://women.nanjing.gov.cn/gzdt/jcxx/202605/t20260525_5845442.html",
+    "pasta": "https://m.nissinfoods.com.cn/product/prolist/12",
+    "thai": "https://sw.wuhan.gov.cn/xwdt/gzdt/202406/t20240613_2415103.shtml",
+    "thai_menu": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261030_2870745.shtml",
+    "seafood": "https://www.jiangmen.gov.cn/newzjqx/lyzy/qxms/content/post_3538875.html",
+    "crab": "https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qscjdglj/fdzdgknr/xfzwq/art/2024/art_777a94abb15746b5b4619cf8d1fa1b8e.html",
+    "braised": "https://nyt.hubei.gov.cn/bmdt/yw/mtksn/202611/t20261116_6085875.shtml",
+    "desserts": "https://www.lw.gov.cn/zjlw/lwdt/szlw/content/post_9042998.html",
+    "cakes": "https://www.xuhui.gov.cn/gzfw-shdt/20260212/569445.html",
+    "icecream": "https://www.hami.gov.cn/hami/c120182/202407/e373f7ced67440b59de606f28ab375fa.shtml",
+    "ice_powder": "https://www.gdls.gov.cn/qylswsj/gkmlpt/content/2/2153/post_2153596.html",
+    "milk_tea": "https://www.shhk.gov.cn/xwzx/002008/002008040/20231211/ed181a37-dfb6-4e51-9e15-59971d2c4017.html",
+    "fruit_tea": "https://www.huaning.gov.cn/hnxzfxxgk/hnwjjggwszs/20230119/1466394.html",
+    "coffee": "https://www-static.chinacdn.starbucks.com.cn/about/news/new-service-commitment/",
+    "chicken_bowl": "https://dxs.moe.gov.cn/zx/a/xl_xlyr_xyxlst/210310/1610650.shtml",
+    "canton_roast": "https://www.qb.gd.gov.cn/qwdt/content/post_1345098.html",
+    "korean_rice": "https://japanese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140732",
+    "vietnamese": "https://www.travel.taipei/file/1759/#page=18",
+    "vietnamese_pho": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261030_2870745.shtml",
+    "fresh_fish_pot": "https://www.ynws.gov.cn/wszzf/wsms/column/content/content_1855053385629528064.html",
+    "spicy_fish_pot": "https://fashion.hangzhou.com.cn/content/2020-01/13/content_7659327.htm",
+    "northeast_stew": "https://www.yc.gov.cn/ycsrmzf/c101986/202602/421837.shtml",
+    "italian_pasta": "https://guangdong.chinatax.gov.cn/hzgkml/hzhcgkml_zbgga/2023-05/05/d6e50fe85c7f4480ace5c72f5aa28369/files/f81844f89e2c4bea9e974100be4bc31a.pdf#page=4",
+    "seafood_soup": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3453/site/attach/0/bc2d7e8a6fa4435c85c3e966a16c160b.pdf#page=15",
+    "yellow_chicken": "https://netmarket.oss.aliyuncs.com/5ed4fb24-18bf-4b2c-b5aa-7effc9484df8.pdf#page=21",
+    "curry_menu": "https://www.ichibanya.co.jp/menu/pdf/menubook_en.pdf#page=11",
+    "pizza_sweet": "https://www.lacesar.com/productInfo.html",
+    "pizza_spicy": "https://www.5ikfc.com/bsk/menu/pizza/PopcornChicken",
+    "saozi_distribution": "https://fgw.baoji.gov.cn/zzzb/xqdt/202508/t20250820_1196399.html"
+  },
+  "decisions": [
+    {
+      "name": "川菜",
+      "reason": "酸菜鱼等汤菜和回锅肉、宫保鸡丁等炒菜都是代表；依旧以麻辣浓郁为主。",
+      "checked_before": [
+        "broth"
+      ],
+      "sources": [
+        "sichuan"
+      ],
+      "set": {
+        "broth": [
+          "with",
+          "without"
+        ]
+      }
+    },
+    {
+      "name": "湘菜",
+      "reason": "酸辣汤和剁椒鱼头等不带汤菜肴都是代表；整体仍以辣和浓郁为准。",
+      "checked_before": [
+        "broth"
+      ],
+      "sources": [
+        "hunan",
+        "hunan_hot_soup"
+      ],
+      "set": {
+        "broth": [
+          "with",
+          "without"
+        ]
+      }
+    },
+    {
+      "name": "东北菜",
+      "reason": "东北菜总体咸鲜、味重，典型炖菜和锅包肉不以辣椒味为主。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "northeast"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "上海本帮菜",
+      "reason": "腌笃鲜与红烧菜都是有代表性的本帮菜，总体不以辣椒为主。",
+      "checked_before": [
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "shanghai"
+      ],
+      "set": {
+        "broth": [
+          "with",
+          "without"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "鲁菜",
+      "reason": "鲁菜有清鲜胶东菜和醇厚烧菜，清汤、奶汤与炒烧菜均是代表，调味以咸鲜为主。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "shandong",
+        "shandong_light"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ],
+        "broth": [
+          "with",
+          "without"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "北京菜",
+      "reason": "京味菜馆总体以咸鲜和酱香为主，不以辣椒为主要风味。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "regional"
+      ],
+      "set": {
+        "spice": [
+          "mild"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "主要品类或具体调味存在差异，缺少统一的清爽或浓郁依据。",
+        "broth": "菜式、锅汁与可喝的汤之间没有足够稳定的一致关系。"
+      }
+    },
+    {
+      "name": "西北菜",
+      "reason": "清炖羊肉汤、手抓羊肉、羊肉泡馍、油泼面与肉夹馍都是代表，按吃法关联不同风味。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "northwest",
+        "meat_bun"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ],
+        "broth": [
+          "with",
+          "without"
+        ],
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      },
+      "profiles": [
+        {
+          "flavor_style": [
+            "light"
+          ],
+          "broth": [
+            "with"
+          ],
+          "spice": [
+            "mild"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "broth": [
+            "with"
+          ],
+          "spice": [
+            "mild"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "broth": [
+            "with"
+          ],
+          "spice": [
+            "spicy"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "broth": [
+            "without"
+          ],
+          "spice": [
+            "mild"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "broth": [
+            "without"
+          ],
+          "spice": [
+            "spicy"
+          ]
+        },
+        {
+          "flavor_style": [
+            "light"
+          ],
+          "broth": [
+            "without"
+          ],
+          "spice": [
+            "mild"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "新疆菜",
+      "reason": "清汤羊肉和手抓羊肉、抓饭、大盘鸡等都属代表；将汤与其对应做法关联。",
+      "checked_before": [
+        "broth"
+      ],
+      "sources": [
+        "xinjiang"
+      ],
+      "set": {
+        "broth": [
+          "with",
+          "without"
+        ]
+      },
+      "profiles": [
+        {
+          "flavor_style": [
+            "light"
+          ],
+          "spice": [
+            "mild"
+          ],
+          "broth": [
+            "with",
+            "without"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "spice": [
+            "mild"
+          ],
+          "broth": [
+            "without"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "spice": [
+            "spicy"
+          ],
+          "broth": [
+            "without"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "云南菜",
+      "reason": "汽锅鸡、菌汤和炒菜均为主要吃法，既有清鲜不辣也有酸辣风味。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "yunnan"
+      ],
+      "set": {
+        "broth": [
+          "with",
+          "without"
+        ],
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "主要品类或具体调味存在差异，缺少统一的清爽或浓郁依据。"
+      }
+    },
+    {
+      "name": "贵州菜",
+      "reason": "酸汤鱼和辣子鸡等是有汤及不带汤的代表，整体仍以浓郁酸辣为主。",
+      "checked_before": [
+        "broth"
+      ],
+      "sources": [
+        "guizhou"
+      ],
+      "set": {
+        "broth": [
+          "with",
+          "without"
+        ]
+      }
+    },
+    {
+      "name": "湖北菜",
+      "reason": "排骨藕汤、清蒸鱼、红烧鱼和油焖虾均为代表，分别关联风味与汤汁。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "hubei"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ],
+        "broth": [
+          "with",
+          "without"
+        ],
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      },
+      "profiles": [
+        {
+          "flavor_style": [
+            "light"
+          ],
+          "broth": [
+            "with"
+          ],
+          "spice": [
+            "mild"
+          ]
+        },
+        {
+          "flavor_style": [
+            "light"
+          ],
+          "broth": [
+            "without"
+          ],
+          "spice": [
+            "mild"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "broth": [
+            "without"
+          ],
+          "spice": [
+            "mild"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "broth": [
+            "without"
+          ],
+          "spice": [
+            "spicy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "江西菜",
+      "reason": "赣菜有酸辣汤、酸辣鱼和鲜辣小炒等代表，保留辣与浓郁的总体特征。",
+      "checked_before": [
+        "broth"
+      ],
+      "sources": [
+        "jiangxi"
+      ],
+      "set": {
+        "broth": [
+          "with",
+          "without"
+        ]
+      }
+    },
+    {
+      "name": "福建菜",
+      "reason": "闽菜以汤见长，也有煎炒等常见主菜。",
+      "checked_before": [
+        "broth"
+      ],
+      "sources": [
+        "fujian"
+      ],
+      "set": {
+        "broth": [
+          "with",
+          "without"
+        ]
+      }
+    },
+    {
+      "name": "客家菜",
+      "reason": "客家菜代表风味咸香浓郁，既有煲汤也有盐焗和酿菜，不以辣椒为主。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "hakka"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "broth": [
+          "with",
+          "without"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "徽菜",
+      "reason": "徽菜烧炖和汤菜并重，传统代表口味浓香，以咸鲜为主。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "anhui"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "broth": [
+          "with",
+          "without"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "台湾菜",
+      "reason": "清鲜海鲜和三杯鸡、卤肉等都是代表，也有主要汤菜；整体不以辣为主。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "taiwan",
+        "taiwan_menu"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ],
+        "broth": [
+          "with",
+          "without"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "茶餐厅",
+      "reason": "港式云吞面、饭食、三明治和饮品的主要口味通常不以辣椒为主。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "teahouse"
+      ],
+      "set": {
+        "spice": [
+          "mild"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "云吞面、饭食、三明治与饮品强度不同，现有资料不足以统一标注。"
+      }
+    },
+    {
+      "name": "铜锅涮肉",
+      "reason": "已核对现有主要类别与对应偏好，未找到足以补充该空缺的稳定代表依据。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "unresolved": {
+        "flavor_style": "清汤与典型麻酱蘸料共同影响口味，无法稳妥归为一种强度。"
+      }
+    },
+    {
+      "name": "羊蝎子火锅",
+      "reason": "典型羊蝎子用骨肉和调味汁炖煮，汤和肉味醇厚。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "lamb_pot"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ]
+      },
+      "unresolved": {
+        "spice": "辣度随主要做法或点餐口味变化，目前无法确定统一代表值。"
+      }
+    },
+    {
+      "name": "鱼火锅",
+      "reason": "清汤鱼、番茄鱼和麻辣鱼都是主要吃法，分别关联清爽与辣度。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "fresh_fish_pot",
+        "spicy_fish_pot"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ],
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      },
+      "profiles": [
+        {
+          "flavor_style": [
+            "light"
+          ],
+          "spice": [
+            "mild"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "spice": [
+            "mild"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "spice": [
+            "spicy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "猪肚鸡",
+      "reason": "已核对现有主要类别与对应偏好，未找到足以补充该空缺的稳定代表依据。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "unresolved": {
+        "flavor_style": "汤浓中带清、胡椒辛香，难直接归入用户定义的二元风味。",
+        "spice": "胡椒的辛感与辣椒辣度不同，不能统一替代辣度判断。"
+      }
+    },
+    {
+      "name": "海鲜火锅",
+      "reason": "海鲜火锅主要以清汤涮海鲜、突出鲜味为代表。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "seafood_pot"
+      ],
+      "set": {
+        "flavor_style": [
+          "light"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "火锅鸡",
+      "reason": "沧州火锅鸡以麻辣鲜香锅底煮鸡和配菜为代表。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "hot_chicken"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "broth": [
+          "with"
+        ],
+        "spice": [
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "蛙火锅",
+      "reason": "常见的美蛙火锅以红汤和麻辣风味为代表。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "hot_frog"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "spice": [
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "烤串",
+      "reason": "烤串常见原味与香辣两种主要选择，均有烤串的浓香。",
+      "checked_before": [
+        "spice"
+      ],
+      "sources": [
+        "chinese_barbecue",
+        "bbq_menu"
+      ],
+      "set": {
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "中式烤肉",
+      "reason": "孜然原味和香辣烤肉都是常见主要选择。",
+      "checked_before": [
+        "spice"
+      ],
+      "sources": [
+        "chinese_barbecue",
+        "bbq_menu"
+      ],
+      "set": {
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "韩式烤肉",
+      "reason": "原味五花与辣酱腌肉都是常见主要选择。",
+      "checked_before": [
+        "spice"
+      ],
+      "set": {
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "日式烧肉",
+      "reason": "烤肉以肉香及酱油、味噌或盐等调味为主，通常不以辣椒为特色。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "japan_barbecue"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "铁板烧",
+      "reason": "已核对现有主要类别与对应偏好，未找到足以补充该空缺的稳定代表依据。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "unresolved": {
+        "flavor_style": "主要品类或具体调味存在差异，缺少统一的清爽或浓郁依据。",
+        "spice": "辣度随主要做法或点餐口味变化，目前无法确定统一代表值。"
+      }
+    },
+    {
+      "name": "烤鱼",
+      "reason": "已核对现有主要类别与对应偏好，未找到足以补充该空缺的稳定代表依据。",
+      "checked_before": [
+        "broth"
+      ],
+      "unresolved": {
+        "broth": "烤鱼锅汁较多但未必是可喝的汤，不以锅汁直接推断。"
+      }
+    },
+    {
+      "name": "烤鸭",
+      "reason": "北京烤鸭以烤制鸭肉与甜面酱的醇香为主要风味。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ]
+      }
+    },
+    {
+      "name": "酸菜鱼",
+      "reason": "已核对现有主要类别与对应偏好，未找到足以补充该空缺的稳定代表依据。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "unresolved": {
+        "flavor_style": "主要品类或具体调味存在差异，缺少统一的清爽或浓郁依据。"
+      }
+    },
+    {
+      "name": "干锅",
+      "reason": "四川干锅以麻辣鲜香的干锅菜为代表。",
+      "checked_before": [
+        "spice"
+      ],
+      "sources": [
+        "dry_pot"
+      ],
+      "set": {
+        "spice": [
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "鸡公煲",
+      "reason": "鸡公煲常见酱香与麻辣风味，都是以鸡肉煲为主的吃法。",
+      "checked_before": [
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "chicken_bowl",
+        "dry_pot"
+      ],
+      "set": {
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      },
+      "unresolved": {
+        "broth": "原煲酱汁与后续加汤涮菜不同，单一汤标签无法完整代表。"
+      }
+    },
+    {
+      "name": "黄焖鸡",
+      "reason": "黄焖鸡常见不辣、微辣等主要点法；卤汁是否算汤仍无法统一。",
+      "checked_before": [
+        "broth",
+        "spice"
+      ],
+      "unresolved": {
+        "broth": "卤汁多少因门店而异，酱汁与可喝的汤并非同一概念。"
+      },
+      "sources": [
+        "yellow_chicken"
+      ],
+      "set": {
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "焖锅",
+      "reason": "典型焖锅以肉菜和浓酱焖熟，锅内以酱汁而非汤为主。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "broth": [
+          "without"
+        ]
+      },
+      "unresolved": {
+        "spice": "辣度随主要做法或点餐口味变化，目前无法确定统一代表值。"
+      }
+    },
+    {
+      "name": "肉蟹煲",
+      "reason": "肉蟹煲以酱香、香辣等浓酱口味为代表，常见有辣与不辣选择。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "crab_pot"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      },
+      "unresolved": {
+        "broth": "浓酱汁和可喝的汤不应直接等同。"
+      }
+    },
+    {
+      "name": "东北铁锅炖",
+      "reason": "炖鱼和炖鸡大鹅有带汤与收汁两类主要吃法，口味醇厚，通常不以辣椒为主。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "iron_stew",
+        "northeast",
+        "northeast_stew"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "broth": [
+          "with",
+          "without"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "砂锅菜",
+      "reason": "砂锅煲汤与收汁热煲都是常见的主要形式。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "casserole_soup",
+        "casserole_dry"
+      ],
+      "set": {
+        "broth": [
+          "with",
+          "without"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "主要品类或具体调味存在差异，缺少统一的清爽或浓郁依据。",
+        "spice": "辣度随主要做法或点餐口味变化，目前无法确定统一代表值。"
+      }
+    },
+    {
+      "name": "盖浇饭",
+      "reason": "已核对现有主要类别与对应偏好，未找到足以补充该空缺的稳定代表依据。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "unresolved": {
+        "flavor_style": "浇头、汤底或调味变化明显，无法只依据主食形态确定浓淡。",
+        "spice": "辣度随主要做法或点餐口味变化，目前无法确定统一代表值。"
+      }
+    },
+    {
+      "name": "炒饭",
+      "reason": "已核对现有主要类别与对应偏好，未找到足以补充该空缺的稳定代表依据。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "unresolved": {
+        "flavor_style": "浇头、汤底或调味变化明显，无法只依据主食形态确定浓淡。",
+        "spice": "辣度随主要做法或点餐口味变化，目前无法确定统一代表值。"
+      }
+    },
+    {
+      "name": "煲仔饭",
+      "reason": "腊味煲仔饭以腊香、酱香和锅巴焦香为主要特色。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "sources": [
+        "claypot_rice"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ]
+      }
+    },
+    {
+      "name": "烧腊饭",
+      "reason": "烧鹅、叉烧等烧腊的咸香和酱香是主要风味。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "sources": [
+        "canton_roast"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ]
+      }
+    },
+    {
+      "name": "卤肉饭",
+      "reason": "典型台湾卤肉饭以香醇肉卤和米饭为主，不以辣椒为特色。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "taiwan_menu"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "猪脚饭",
+      "reason": "典型卤猪脚饭以醇香卤汁和米饭为主。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "pig_trotter_rice"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "咖喱饭",
+      "reason": "咖喱饭以香浓咖喱为主，不辣与辣都是主流点餐选项。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "curry",
+        "curry_menu"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "石锅拌饭",
+      "reason": "辣酱和酱油拌饭都是常见的韩式吃法，可按主要调味选择辣与不辣。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      },
+      "sources": [
+        "korean_rice"
+      ]
+    },
+    {
+      "name": "日式丼饭",
+      "reason": "牛丼、亲子丼等常见日式盖饭以酱油咸甜鲜味为主。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "set": {
+        "spice": [
+          "mild"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "浇头、汤底或调味变化明显，无法只依据主食形态确定浓淡。"
+      }
+    },
+    {
+      "name": "兰州牛肉面",
+      "reason": "已核对现有主要类别与对应偏好，未找到足以补充该空缺的稳定代表依据。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "unresolved": {
+        "flavor_style": "清汤与辣油共同影响总体强度，无法只按汤色判断。",
+        "spice": "辣油用量与是否添加因点法而不同。"
+      }
+    },
+    {
+      "name": "刀削面",
+      "reason": "刀削面可配清淡羊肉卤或浓香牛肉卤，主要浇头通常不以辣椒为主。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "knife_noodle"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "油泼面",
+      "reason": "陕西油泼面以热油激出辣椒和调味料的香辣味为代表。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "northwest"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "spice": [
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "炸酱面",
+      "reason": "主要风味是炸酱的醇厚酱香，菜码是搭配。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "sources": [
+        "fried_sauce"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ]
+      }
+    },
+    {
+      "name": "河南烩面",
+      "reason": "常见烩面以牛羊肉汤和宽面为主，不以辣椒为主要风味。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "henan_noodle"
+      ],
+      "set": {
+        "spice": [
+          "mild"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "浇头、汤底或调味变化明显，无法只依据主食形态确定浓淡。"
+      }
+    },
+    {
+      "name": "臊子面",
+      "reason": "全国更常见的岐山臊子面以酸辣、汤醇为代表；新绛清汤属于较有地域性的做法，不改变整体标签。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "saozi_spicy",
+        "saozi_distribution"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "broth": [
+          "with"
+        ],
+        "spice": [
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "焖面",
+      "reason": "典型豆角焖面以酱香焖面和肉菜为主，辣椒不是主要调味。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "炒面",
+      "reason": "常见炒面以蔬菜肉蛋和酱香为主，不以辣椒为必备风味。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "set": {
+        "spice": [
+          "mild"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "浇头、汤底或调味变化明显，无法只依据主食形态确定浓淡。"
+      }
+    },
+    {
+      "name": "凉面",
+      "reason": "麻酱凉面与酸辣凉面都是常见主流吃法，按不同做法关联口味。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "cold_noodle"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ],
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      },
+      "profiles": [
+        {
+          "flavor_style": [
+            "light"
+          ],
+          "spice": [
+            "spicy"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "spice": [
+            "mild"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "spice": [
+            "spicy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "桂林米粉",
+      "reason": "已核对现有主要类别与对应偏好，未找到足以补充该空缺的稳定代表依据。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "unresolved": {
+        "flavor_style": "卤菜粉、汤粉的风味强度不能只根据带不带汤判断。",
+        "spice": "辣椒通常按食客喜好加，难以一概归类。"
+      }
+    },
+    {
+      "name": "过桥米线",
+      "reason": "代表性过桥米线以热汤、肉片蔬菜的鲜味为主，不以辣椒为主。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "rice_noodle"
+      ],
+      "set": {
+        "flavor_style": [
+          "light"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "牛肉粉",
+      "reason": "常见牛肉粉以牛肉骨汤与米粉同食为主要形式。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "meat_rice_noodle"
+      ],
+      "set": {
+        "broth": [
+          "with"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "浇头、汤底或调味变化明显，无法只依据主食形态确定浓淡。",
+        "spice": "辣度随主要做法或点餐口味变化，目前无法确定统一代表值。"
+      }
+    },
+    {
+      "name": "羊肉粉",
+      "reason": "代表性羊肉粉以羊肉汤浸米粉并配羊肉为主。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "meat_rice_noodle"
+      ],
+      "set": {
+        "broth": [
+          "with"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "浇头、汤底或调味变化明显，无法只依据主食形态确定浓淡。",
+        "spice": "辣度随主要做法或点餐口味变化，目前无法确定统一代表值。"
+      }
+    },
+    {
+      "name": "花甲粉",
+      "reason": "已核对现有主要类别与对应偏好，未找到足以补充该空缺的稳定代表依据。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "unresolved": {
+        "flavor_style": "蒜蓉、鲜汤及辣味浇头的强度因门店而异。",
+        "spice": "鲜香及辣味均常见，缺少足够统一的代表判断。"
+      }
+    },
+    {
+      "name": "凉皮",
+      "reason": "陕西凉皮以醋和油泼辣子的酸辣味为代表。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "liangpi"
+      ],
+      "set": {
+        "spice": [
+          "spicy"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "浇头、汤底或调味变化明显，无法只依据主食形态确定浓淡。"
+      }
+    },
+    {
+      "name": "冒菜",
+      "reason": "已核对现有主要类别与对应偏好，未找到足以补充该空缺的稳定代表依据。",
+      "checked_before": [
+        "broth"
+      ],
+      "unresolved": {
+        "broth": "汤冒与干拌形式的普及程度尚不足以可靠统一。"
+      }
+    },
+    {
+      "name": "饺子",
+      "reason": "常见肉馅、菜馅饺子本身不以辣椒为主要风味。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "dumpling"
+      ],
+      "set": {
+        "spice": [
+          "mild"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "主要品类或具体调味存在差异，缺少统一的清爽或浓郁依据。"
+      }
+    },
+    {
+      "name": "生煎",
+      "reason": "典型生煎包以肉馅、鲜汁和煎香为主。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "set": {
+        "spice": [
+          "mild"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "主要品类或具体调味存在差异，缺少统一的清爽或浓郁依据。"
+      }
+    },
+    {
+      "name": "包子",
+      "reason": "已核对现有主要类别与对应偏好，未找到足以补充该空缺的稳定代表依据。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "unresolved": {
+        "flavor_style": "主要品类或具体调味存在差异，缺少统一的清爽或浓郁依据。"
+      }
+    },
+    {
+      "name": "粥铺",
+      "reason": "主要产品是白粥、杂粮粥或咸粥，通常不以辣椒为主要风味。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "set": {
+        "spice": [
+          "mild"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "清粥、肉粥和甜粥的浓淡差异较大。",
+        "broth": "粥是半流质主食，带汤与不带汤并不贴切。"
+      }
+    },
+    {
+      "name": "广式早茶",
+      "reason": "虾饺、清蒸点心与腊味、糯米鸡等都是常见主流点心。",
+      "checked_before": [
+        "flavor_style",
+        "broth"
+      ],
+      "sources": [
+        "dim_sum"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ]
+      },
+      "unresolved": {
+        "broth": "菜式、锅汁与可喝的汤之间没有足够稳定的一致关系。"
+      }
+    },
+    {
+      "name": "肠粉",
+      "reason": "广式肠粉以米浆皮、馅料及少量酱油形成的清鲜味为代表。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "sources": [
+        "dim_sum"
+      ],
+      "set": {
+        "flavor_style": [
+          "light"
+        ]
+      }
+    },
+    {
+      "name": "肉夹馍",
+      "reason": "传统腊汁肉夹馍以醇厚的卤肉味为主，不以辣椒为主要风味。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "meat_bun"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "煎饼果子",
+      "reason": "面酱与辣酱都是常见的主要调味选择，通常可选择辣或不辣。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "jianbing"
+      ],
+      "set": {
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "主要品类或具体调味存在差异，缺少统一的清爽或浓郁依据。"
+      }
+    },
+    {
+      "name": "馅饼",
+      "reason": "常见肉馅和蔬菜馅饼以咸鲜为主。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "set": {
+        "spice": [
+          "mild"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "主要品类或具体调味存在差异，缺少统一的清爽或浓郁依据。"
+      }
+    },
+    {
+      "name": "披萨",
+      "reason": "芝士肉类披萨、香辣披萨及榴莲等甜披萨都是常见主要产品，分别关联甜咸和辣度。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "pizza",
+        "pizza_sweet",
+        "pizza_spicy"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "taste": [
+          "savory",
+          "sweet"
+        ],
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      },
+      "rechecked": [
+        "taste"
+      ],
+      "profiles": [
+        {
+          "taste": [
+            "savory"
+          ],
+          "spice": [
+            "mild"
+          ]
+        },
+        {
+          "taste": [
+            "savory"
+          ],
+          "spice": [
+            "spicy"
+          ]
+        },
+        {
+          "taste": [
+            "sweet"
+          ],
+          "spice": [
+            "mild"
+          ]
+        }
+      ],
+      "recommendation_hints": [
+        {
+          "when": {
+            "taste": [
+              "sweet"
+            ]
+          },
+          "description": "可以选榴莲等香甜口味的披萨"
+        },
+        {
+          "when": {
+            "taste": [
+              "savory"
+            ],
+            "spice": [
+              "spicy"
+            ]
+          },
+          "description": "可以选香辣鸡肉等咸香披萨"
+        }
+      ]
+    },
+    {
+      "name": "意面",
+      "reason": "番茄、罗勒风味和奶油酱是常见主流意面，口味可偏清爽或浓郁。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "sources": [
+        "pasta",
+        "italian_pasta"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ]
+      }
+    },
+    {
+      "name": "牛排",
+      "reason": "常见牛排以煎烤肉香和黑椒等调味为主，不以辣椒为主。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "set": {
+        "spice": [
+          "mild"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "主要品类或具体调味存在差异，缺少统一的清爽或浓郁依据。"
+      }
+    },
+    {
+      "name": "三明治",
+      "reason": "蔬菜蛋肉与芝士酱料等均为主要夹馅，风味有轻有浓，通常不以辣椒为主。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "寿司",
+      "reason": "代表性寿司以米饭、鱼鲜与蔬菜等的清鲜口味为主。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "set": {
+        "flavor_style": [
+          "light"
+        ]
+      }
+    },
+    {
+      "name": "日式定食",
+      "reason": "典型日式定食的煎烤或炸制主菜、米饭和小菜一般不以辣椒为主。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "set": {
+        "spice": [
+          "mild"
+        ]
+      },
+      "unresolved": {
+        "flavor_style": "主要品类或具体调味存在差异，缺少统一的清爽或浓郁依据。",
+        "broth": "菜式、锅汁与可喝的汤之间没有足够稳定的一致关系。"
+      }
+    },
+    {
+      "name": "泰国菜",
+      "reason": "清爽酸辣的冬阴功及柠檬鱼，和风味浓郁的咖喱、打抛饭都是代表；保持辣度与吃法对应。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "thai",
+        "thai_menu"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ],
+        "broth": [
+          "with",
+          "without"
+        ],
+        "spice": [
+          "spicy"
+        ]
+      },
+      "profiles": [
+        {
+          "flavor_style": [
+            "light"
+          ],
+          "broth": [
+            "with"
+          ],
+          "spice": [
+            "spicy"
+          ]
+        },
+        {
+          "flavor_style": [
+            "light"
+          ],
+          "broth": [
+            "without"
+          ],
+          "spice": [
+            "spicy"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "broth": [
+            "with"
+          ],
+          "spice": [
+            "spicy"
+          ]
+        },
+        {
+          "flavor_style": [
+            "rich"
+          ],
+          "broth": [
+            "without"
+          ],
+          "spice": [
+            "spicy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "越南菜",
+      "reason": "河粉汤、越式饭食和春卷是主要选择，整体偏清鲜，不以辣椒为主。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "set": {
+        "flavor_style": [
+          "light"
+        ],
+        "broth": [
+          "with",
+          "without"
+        ],
+        "spice": [
+          "mild"
+        ]
+      },
+      "sources": [
+        "vietnamese",
+        "vietnamese_pho"
+      ]
+    },
+    {
+      "name": "海鲜排档",
+      "reason": "清蒸白灼、椒盐爆炒和海鲜汤都是主要吃法，存在清淡、浓香与香辣。",
+      "checked_before": [
+        "flavor_style",
+        "broth",
+        "spice"
+      ],
+      "sources": [
+        "seafood",
+        "seafood_soup"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ],
+        "broth": [
+          "with",
+          "without"
+        ],
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "大闸蟹",
+      "reason": "清蒸大闸蟹以蟹肉原汁原味为代表，不以辣椒为主。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "crab"
+      ],
+      "set": {
+        "flavor_style": [
+          "light"
+        ],
+        "spice": [
+          "mild"
+        ]
+      }
+    },
+    {
+      "name": "卤味熟食",
+      "reason": "五香卤味和麻辣卤味均是常见主要口味。",
+      "checked_before": [
+        "flavor_style",
+        "spice"
+      ],
+      "sources": [
+        "braised"
+      ],
+      "set": {
+        "flavor_style": [
+          "rich"
+        ],
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "炸串",
+      "reason": "常见炸串可选择咸香酱料或香辣酱料。",
+      "checked_before": [
+        "spice"
+      ],
+      "set": {
+        "spice": [
+          "mild",
+          "spicy"
+        ]
+      }
+    },
+    {
+      "name": "面包烘焙",
+      "reason": "原味面包和黄油、奶酪等馅料烘焙都是常见主要选择。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ]
+      }
+    },
+    {
+      "name": "蛋糕",
+      "reason": "清爽水果奶油和巧克力、乳酪等浓郁蛋糕都是主要选择。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "sources": [
+        "cakes"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ]
+      }
+    },
+    {
+      "name": "糖水甜品",
+      "reason": "绿豆糖水等清润甜品和芝麻糊、双皮奶等浓香甜品都是主要选择。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "sources": [
+        "desserts"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ]
+      }
+    },
+    {
+      "name": "冰淇淋",
+      "reason": "水果风味和奶油、巧克力等浓香雪糕冰淇淋都是主要选择。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "sources": [
+        "icecream"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ]
+      }
+    },
+    {
+      "name": "冰粉凉糕",
+      "reason": "传统红糖冰粉以清甜滑爽为主要体验。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "sources": [
+        "ice_powder"
+      ],
+      "set": {
+        "flavor_style": [
+          "light"
+        ]
+      }
+    },
+    {
+      "name": "奶茶",
+      "reason": "茶香较清爽与奶香较浓郁的奶茶都属于常见主要产品。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "sources": [
+        "milk_tea"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ]
+      }
+    },
+    {
+      "name": "果茶",
+      "reason": "常见水果茶以清爽果香和茶香为主。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "sources": [
+        "fruit_tea"
+      ],
+      "set": {
+        "flavor_style": [
+          "light"
+        ]
+      }
+    },
+    {
+      "name": "咖啡",
+      "reason": "美式、拿铁等主要咖啡在口味强度与口感上有清爽和醇厚之分。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "sources": [
+        "coffee"
+      ],
+      "set": {
+        "flavor_style": [
+          "light",
+          "rich"
+        ]
+      }
+    },
+    {
+      "name": "酸奶水果碗",
+      "reason": "主要由酸奶与新鲜水果搭配，风味偏清爽。",
+      "checked_before": [
+        "flavor_style"
+      ],
+      "set": {
+        "flavor_style": [
+          "light"
+        ]
+      }
+    }
+  ]
+}

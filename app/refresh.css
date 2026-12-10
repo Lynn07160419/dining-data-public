@@ -1,0 +1,341 @@
+/* 饭桶北大 · 2026-12-08 改版
+   原则：不用线条分组，用留白、浅底和很轻的阴影；一种字体家族；一种强调色；状态颜色与地图图例一致。
+   只复用 globals.css 里的颜色与动效变量。删除本文件及 layout.tsx 中的引用即可回到旧样式（页面结构另见 page.tsx）。 */
+
+:root {
+  --page: #f8f5f1;
+  --surface: #ffffff;
+  --surface-soft: #f2ede8;
+  --surface-press: #ebe3dd;
+  --shadow-sm: 0 1px 2px #3b1f2a0a, 0 2px 10px #3b1f2a08;
+  --shadow-md: 0 2px 6px #3b1f2a0d, 0 12px 32px #3b1f2a12;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --gutter: max(24px, calc((100vw - var(--content-width)) / 2));
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --tabbar-height: 0px;
+  --status-later: #c3954a;
+}
+
+html, body { background: var(--page); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 统一字体：标题也用无衬线，只在字重和字号上做层次 */
+.section-toggle-title, .map-toggle > span, .campus-heading h3, .recommendation-heading h2, .preference-editor-head h2,
+.notes-head h2, .notes-list-head h3, .notes-editor-section > h3, .owner-access-copy h3, .wheel-card h3, .wheel-center,
+.spin-result strong, .wheel-dialog-head h2, .dish-results > h2, .wheel-result-details h3, .notes-list-toggle small {
+  font-family: var(--sans);
+  letter-spacing: 0;
+}
+
+/* ---------- 顶栏：logo · 三个功能 · 时间 ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+  height: 68px; padding: 0 var(--gutter);
+  background: color-mix(in srgb, var(--page) 86%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px);
+}
+.topbar .brand-heading { grid-column: 1; margin: 0; line-height: 0; white-space: normal; }
+.topbar .main-nav { grid-column: 2; }
+.topbar .topbar-time { grid-column: 3; }
+.topbar .brand-logo { width: 168px; }
+.topbar-time { display: flex; justify-content: flex-end; min-width: 0; }
+
+.main-nav .view-switcher { display: flex; gap: 4px; width: auto; height: auto; min-height: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.main-nav .view-tab {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 40px; padding: 0 16px; border-radius: 999px;
+  color: var(--muted); font-size: 15px; font-weight: 600; white-space: nowrap;
+}
+.main-nav .view-tab:hover { color: var(--ink); background: var(--surface-soft); }
+.main-nav .view-tab[aria-selected="true"] { color: var(--accent-deep); background: var(--accent-soft); }
+.view-icon { width: 19px; height: 19px; flex: 0 0 auto; }
+
+.hero-time-trigger {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
+  background: var(--surface); box-shadow: var(--shadow-sm);
+  color: var(--ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none !important;
+}
+.hero-time-trigger:hover { background: var(--surface); color: var(--accent-deep); }
+.hero-time-trigger > svg { width: 17px; height: 17px; color: var(--accent); }
+.hero-time-trigger > svg:last-child { width: 12px; height: 12px; color: var(--muted); }
+.hero-time-trigger em { border-radius: 999px; padding: 0 7px; background: var(--warm-surface); color: var(--warm-text); font-size: 12px; font-style: normal; }
+
+/* ---------- 搜索与筛选 ---------- */
+.hero { overflow: visible; padding: 20px var(--gutter) 4px; background: none; border: 0; }
+.dining-discovery { margin: 0; }
+.dining-search-input { position: relative; }
+.dining-search-field { display: block; }
+.dining-search-input input {
+  width: 100%; min-height: 56px; padding: 0 20px 0 50px;
+  border: 0; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-sm);
+  color: var(--ink); font-size: 17px;
+  transition: box-shadow var(--motion-feedback) var(--ease-out);
+}
+.dining-search-input input:hover { box-shadow: var(--shadow-md); }
+.dining-search-input input:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), var(--shadow-md); }
+.dining-search-input .search-icon { display: block; position: absolute; left: 18px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+
+.filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; }
+.campus-filter, .filter-toggles { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.chip:hover:not(:disabled) { background: var(--surface-soft); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--page); font-weight: 600; }
+.chip-toggle { background: var(--surface); box-shadow: var(--shadow-sm); color: var(--ink); }
+.chip-toggle:hover:not(:disabled) { background: var(--surface); }
+.chip-toggle[aria-pressed="true"] { background: var(--accent-soft); box-shadow: none; color: var(--accent-deep); }
+.chip svg { width: 16px; height: 16px; }
+.chip:disabled { opacity: .6; cursor: progress; }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.discovery-feedback { margin-top: 4px; }
+.discovery-feedback p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.discovery-feedback button { margin-left: 12px; color: var(--accent); text-decoration: none; font-weight: 600; }
+.discovery-feedback button:hover { text-decoration: underline; }
+.location-privacy { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+
+/* 时间弹窗里的输入框也不要描边 */
+.wheel-dialog .query-fields input { border-color: transparent; background: var(--surface-soft); }
+.wheel-dialog .query-fields button { border: 0; background: var(--surface-soft); }
+
+/* ---------- 结果区 ---------- */
+.results { padding: 20px var(--gutter) 48px; max-width: none; }
+.service-update { margin: 0 0 14px; padding: 12px 18px; border: 0; border-radius: var(--radius-md); background: var(--warm-surface); }
+.service-update strong, .service-update p { font-size: 14px; }
+
+.dining-map-section { margin-bottom: 8px; }
+.map-toggle {
+  min-height: 56px; padding: 0 20px; border: 0; border-radius: var(--radius-lg);
+  background: var(--surface); box-shadow: var(--shadow-sm);
+}
+.map-toggle:hover { box-shadow: var(--shadow-md); }
+.map-toggle > span { gap: 10px; font-size: 16px; font-weight: 600; }
+.map-toggle svg { width: 20px; height: 20px; }
+.map-toggle small { color: var(--muted); font-size: 14px; }
+.map-toggle[aria-expanded="true"] { border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: none; }
+#dining-map-panel { padding: 0 16px 16px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
+.map-toolbar { padding: 10px 0; }
+.dining-map-canvas { border-radius: var(--radius-md); }
+/* 底图降低饱和度，让它退到背景里，食堂标签更清楚 */
+.dining-map-canvas .leaflet-tile-pane { filter: saturate(.4) brightness(1.04) contrast(.94); }
+.map-legend span::before { width: 7px; height: 7px; }
+
+/* 标点：圆点 + 名字的小胶囊，颜色跟卡片上的状态圆点一致 */
+.dining-map-canvas .dining-map-pin, .dining-map-canvas .map-nearby-cluster.map-cluster-pill { display: block; width: auto !important; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.map-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 11px 0 8px; border-radius: 999px;
+  background: var(--surface); box-shadow: 0 1px 2px #3b1f2a26, 0 4px 14px #3b1f2a1a;
+  color: var(--ink); font: 600 13px/1 var(--sans); white-space: nowrap; cursor: pointer;
+}
+.map-pill > i { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+/* 覆盖旧的水滴形标点样式 */
+.dining-map-canvas .dining-map-pin > .map-pill { display: flex; align-items: center; justify-content: flex-start; width: max-content; height: 28px; border: 0; border-radius: 999px; background: var(--surface); transform: none; color: var(--ink); }
+.dining-map-pin .map-pill > i { background: var(--pin-color, var(--neutral-text)); }
+.dining-map-pin.pin-open { --pin-color: var(--accent); }
+.dining-map-pin.pin-later { --pin-color: var(--status-later); }
+.dining-map-pin.pin-other { --pin-color: #a59a95; }
+.dining-map-pin.pin-unknown .map-pill > i { border: 1.5px dashed var(--neutral-text); background: transparent; }
+.dining-map-pin.pin-open .map-pill > i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.dining-map-canvas .map-cluster-pill > .map-pill { display: flex; width: max-content; }
+.map-pill > span { display: block; line-height: 1; }
+.map-pill-cluster { gap: 7px; padding-left: 4px; }
+.map-pill-cluster > b { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--ink); color: var(--surface); font-size: 12px; font-variant-numeric: tabular-nums; }
+.dining-map-pin:hover .map-pill, .map-cluster-pill:hover .map-pill { box-shadow: 0 2px 4px #3b1f2a2e, 0 8px 20px #3b1f2a24; }
+.dining-map-pin:focus-visible, .map-cluster-pill:focus-visible { outline: none; }
+.dining-map-pin:focus-visible .map-pill, .map-cluster-pill:focus-visible .map-pill { outline: 2px solid var(--accent); outline-offset: 2px; }
+.map-campus-marker > span { border: 0; box-shadow: 0 1px 2px #3b1f2a26, 0 4px 14px #3b1f2a1a; }
+
+.result-group { margin-top: 32px; }
+.section-heading { margin: 0 0 14px; }
+.section-toggle { min-height: 44px; }
+.section-toggle-title { gap: 10px; font-size: 20px; font-weight: 700; }
+.bowl-icon { width: 30px; height: 30px; }
+.section-toggle-meta { gap: 14px; }
+.section-count { padding: 0; background: none; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.section-toggle-label { color: var(--muted); font-size: 14px; }
+.section-toggle:hover .section-toggle-label { color: var(--accent); text-decoration: none; }
+
+.campus-groups { gap: 24px; }
+.campus-heading { margin: 0 0 10px; padding: 0 4px; border: 0; }
+.campus-heading h3 { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.campus-heading small { color: var(--muted); font-size: 12px; }
+.campus-heading-actions p { font-size: 13px; }
+.campus-collapse { min-height: 32px; color: var(--muted); font-size: 13px; }
+.campus-collapse:hover { color: var(--accent); }
+
+/* ---------- 卡片 ---------- */
+.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; column-gap: 12px; }
+.hall-card, .dish-result {
+  --status: var(--neutral-text);
+  position: relative; min-width: 0;
+  padding: 16px 16px 16px 18px; border: 0; border-radius: var(--radius-lg);
+  background: var(--surface); box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--motion-feedback) var(--ease-out), translate var(--motion-feedback) var(--ease-out);
+}
+@media (hover: hover) {
+  .hall-card:hover, .dish-result:hover { box-shadow: var(--shadow-md); translate: 0 -1px; }
+}
+.hall-card.state-open { --status: var(--accent); }
+.hall-card.state-later, .hall-card.state-upcoming { --status: var(--status-later); }
+.hall-card.state-reservation { --status: var(--warm-border); }
+.hall-card-heading { align-items: center; }
+.card-copy h3 { font-size: 17px; font-weight: 650; line-height: 1.45; }
+.hall-card-heading h3 { align-items: center; gap: 2px 8px; }
+.hall-card-heading h3 small { color: var(--muted); font-size: 14px; }
+.hall-card .hall-name { display: inline-flex; align-items: center; gap: 9px; }
+.hall-card .hall-name::before { content: ""; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--status); }
+.hall-card.state-uncertain .hall-name::before, .hall-card.state-pending .hall-name::before { border: 1.5px dashed var(--neutral-text); background: transparent; }
+.visitor-mark { padding: 1px 8px; border: 0 !important; background: var(--surface-soft); color: var(--muted); font-size: 12px; font-weight: 500; }
+.visitor-mark.limited { background: var(--warm-surface); color: var(--warm-text); }
+.hall-map-link { width: 36px; height: 36px; flex-basis: 36px; margin: -6px -6px -6px 0; color: var(--muted); }
+.hall-map-link:hover { background: var(--surface-soft); color: var(--accent); }
+.hall-map-link svg { width: 19px; height: 19px; }
+.card-copy p { font-size: 14px; }
+.location { color: var(--muted) !important; font-weight: 400; }
+.distance-meta { color: var(--ink) !important; font-size: 14px !important; font-weight: 600; }
+.inline-note, .visitor-note { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.next-time { margin-top: 8px; color: var(--warm-text); font-size: 13px; font-weight: 600; }
+.source-link { color: var(--muted); font-size: 13px; }
+.hall-card > .open-badge { margin-top: 10px; padding: 2px 10px; background: var(--surface-soft); color: var(--muted); font-size: 12px; }
+
+/* 营业时间：一行文字，不加任何底色；正在供应的一餐用酒红字加粗，下一餐用金色字 */
+.card-copy .schedule { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; margin: 8px 0 0; }
+.schedule-period { display: inline-flex; flex-direction: row; align-items: baseline; gap: 6px; min-width: 0; padding: 0; white-space: nowrap !important; }
+.schedule .meal-label { color: var(--muted); font-size: 13px; line-height: 1.6; white-space: nowrap; }
+.schedule .meal-label:empty { display: none; }
+.schedule .meal-hours { color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.6; letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.schedule-period.is-current .meal-label, .schedule-period.is-current .meal-hours { color: var(--accent-deep); }
+.schedule-period.is-current .meal-hours { font-weight: 650; }
+.schedule-period.is-next .meal-label, .schedule-period.is-next .meal-hours { color: var(--warm-text); }
+.schedule-period.is-next .meal-hours { font-weight: 650; }
+.schedule .schedule-context { flex-basis: 100%; padding: 0; color: var(--muted); font-size: 13px; white-space: normal; }
+
+/* 暂不可用：同样的卡片，但更淡 */
+.compact-group .hall-card { background: color-mix(in srgb, var(--surface) 55%, transparent); box-shadow: none; }
+.compact-group .hall-card .hall-name, .compact-group .schedule .meal-hours { color: var(--muted); }
+
+/* 菜品结果 */
+.dish-results > h2 { font-size: 20px; font-weight: 700; }
+.dish-result { padding: 14px 16px; }
+.dish-result h3 { font-size: 17px; }
+.dish-place-row { color: var(--ink); font-size: 14px; }
+.dish-place-link svg { color: var(--accent); }
+.dish-meta { font-size: 13px; }
+.dish-more { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+.empty-state { margin-top: 16px; padding: 32px 20px; border: 0; border-radius: var(--radius-lg); background: var(--surface-soft); text-align: center; color: var(--muted); }
+.empty-state p { margin: 0 0 4px; }
+
+/* ---------- 吃什么 ---------- */
+.recommendation-destination { display: inline-flex; gap: 4px; margin: 0 0 24px; padding: 4px; border: 0; border-radius: 999px; background: var(--surface-soft); }
+.recommendation-destination button { min-height: 36px; padding: 0 18px; border-radius: 999px; color: var(--muted); font-size: 14px; }
+.recommendation-destination button::after { display: none; }
+.recommendation-destination button[aria-pressed="true"] { background: var(--surface); box-shadow: var(--shadow-sm); color: var(--ink); }
+.recommendation-heading h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; }
+.recommendation-options { gap: 10px; }
+.recommendation-options button { border: 0; border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
+.recommendation-options button:hover:not([aria-pressed="true"]) { box-shadow: var(--shadow-md); }
+.recommendation-options button[aria-pressed="true"] { background: var(--accent-soft); box-shadow: none; }
+.recommendation-options button[aria-pressed="true"] .recommendation-option-check { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.recommendation-option-check { border-color: var(--line-strong); }
+.recommendation-answers button { background: var(--surface); box-shadow: var(--shadow-sm); color: var(--ink); }
+.recommendation-dishes { gap: 12px; }
+.recommendation-dish { padding: 14px 16px 16px; border: 0; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
+.recommendation-scope .web-select-trigger, .notes-form input, .notes-form textarea, .sync-form input, .create-wheel-form input, .owner-settings input, .unlock-form input {
+  border-color: transparent; background: var(--surface); box-shadow: var(--shadow-sm);
+}
+.web-select-trigger { border-color: transparent; background: var(--surface); box-shadow: var(--shadow-sm); }
+.web-select-trigger:hover:not(:disabled) { border-color: transparent; box-shadow: var(--shadow-md); }
+.web-select-popup { border: 0; border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+
+/* ---------- 转盘：去掉分隔线 ---------- */
+.access-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-soft); }
+.access-tabs button { min-height: 36px; padding: 0 18px; border: 0; border-radius: 999px; color: var(--muted); font-size: 14px; }
+.access-tabs button.is-active { background: var(--surface); box-shadow: var(--shadow-sm); color: var(--ink); }
+.notes-head-actions:empty { display: none; }
+.food-notes, .notes-list-head, .notes-editor-section, .owner-access { border-top: 0 !important; }
+.food-note { border-bottom: 0; }
+.notes-list { gap: 10px; }
+.food-note { padding: 14px 16px; border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
+.food-actions { right: 12px; }
+.preference-editor-list > button { border-bottom: 0; border-radius: var(--radius-md); padding-inline: 12px; }
+.preference-editor-list > button:hover { background: var(--surface-soft); }
+.preference-editor-footer { border-top: 0; }
+.wheel { border-color: var(--surface); box-shadow: var(--shadow-md); }
+
+footer { color: var(--muted); font-size: 12px; opacity: .8; }
+
+/* ---------- 手机 ---------- */
+@media (max-width: 680px) {
+  :root { --gutter: max(16px, env(safe-area-inset-left)); --tabbar-height: calc(60px + env(safe-area-inset-bottom)); }
+  main { padding-bottom: var(--tabbar-height); }
+  .topbar { position: static; grid-template-columns: minmax(0, 1fr) auto; height: 60px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .topbar .brand-logo { width: 132px; }
+  .topbar .topbar-time { grid-column: 2; }
+  .hero-time-trigger { min-height: 38px; padding: 0 12px; font-size: 13px; }
+
+  /* 底部导航：拇指够得到 */
+  .main-nav {
+    position: fixed; z-index: 60; left: 0; right: 0; bottom: 0;
+    height: var(--tabbar-height); padding: 6px 12px env(safe-area-inset-bottom);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(18px); backdrop-filter: saturate(1.4) blur(18px);
+    box-shadow: 0 -8px 24px #3b1f2a0d;
+  }
+  .main-nav .view-switcher { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 48px; }
+  .main-nav .view-tab { flex-direction: column; justify-content: center; gap: 2px; height: 48px; padding: 0; border-radius: 12px; background: none !important; font-size: 11px; font-weight: 600; }
+  .main-nav .view-tab[aria-selected="true"] { color: var(--accent-deep); }
+  .view-icon { width: 22px; height: 22px; }
+
+  .hero { padding-top: 4px; }
+  .dining-search-input input { min-height: 52px; border-radius: 16px; font-size: 16px; }
+  .filter-row { flex-wrap: nowrap; gap: 6px; margin: 12px calc(-1 * var(--gutter)) 0; padding: 2px var(--gutter) 4px; overflow-x: auto; scrollbar-width: none; }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .campus-filter, .filter-toggles { flex: 0 0 auto; flex-wrap: nowrap; }
+  /* 手机上“离我最近”最常用，放在横向滚动条的最前面 */
+  .filter-toggles { order: -1; margin-right: 8px; }
+  .chip { min-height: 36px; padding: 0 13px; }
+  .campus-tab { font-size: 14px; }
+
+  .results { padding: 16px var(--gutter) 32px; }
+  .result-group { margin-top: 26px; }
+  .section-toggle-title { font-size: 18px; }
+  .bowl-icon { width: 28px; height: 28px; }
+  .cards { gap: 10px; }
+  .hall-card { padding: 14px 14px 14px 16px; }
+  .hall-card-heading h3 small { flex-basis: auto; order: 0; }
+  .card-copy .schedule { display: flex; margin-top: 6px; }
+  .map-toggle { min-height: 52px; padding: 0 16px; }
+  .recommendation-destination { margin-bottom: 18px; }
+
+  .wheel-screen { padding-bottom: var(--tabbar-height); }
+  footer { padding-bottom: 16px; }
+}
+
+@media (min-width: 681px) and (max-width: 900px) {
+  .topbar .brand-logo { width: 140px; }
+  .main-nav .view-tab { padding: 0 12px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1b1618; --surface: #262022; --surface-soft: #2f282b; --surface-press: #3a3135;
+    --shadow-sm: 0 1px 2px #0000004d; --shadow-md: 0 8px 28px #00000066;
+    --status-later: #d7b878;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+  /* 深色模式下把底图翻成深色 */
+  .dining-map-canvas .leaflet-tile-pane { filter: invert(.92) hue-rotate(180deg) saturate(.35) brightness(.95) contrast(.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hall-card, .dish-result, .dining-search-input input { transition: none; }
+  .hall-card:hover, .dish-result:hover { translate: none; }
+}

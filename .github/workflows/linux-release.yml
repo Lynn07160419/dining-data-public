@@ -1,0 +1,47 @@
+name: Verify and package Linux release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.20.0
+      - name: Install the locked Linux dependencies
+        run: npm ci --include=dev --no-fund
+      - name: Check types, lint, application and high-severity advisories
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test
+          npm audit --audit-level=high
+      - name: Package committed source, build output and matching Linux dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="$RUNNER_TEMP/dining-release"
+          mkdir -p "$release"
+          git archive HEAD | tar -xf - -C "$release"
+          cp -a dist "$release/dist"
+          node -e 'const fs = require("node:fs"); const [path, commit] = process.argv.slice(1); fs.writeFileSync(path, JSON.stringify({ sourceCommit: commit, node: process.version, platform: process.platform, architecture: process.arch }, null, 2) + "\n");' "$release/release.json" "$GITHUB_SHA"
+          (cd "$release" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/SHA256SUMS")
+          mv "$RUNNER_TEMP/SHA256SUMS" "$release/SHA256SUMS"
+          tar -czf "$RUNNER_TEMP/dining-linux-x64.tgz" -C "$release" . -C "$GITHUB_WORKSPACE" node_modules
+          (cd "$RUNNER_TEMP" && sha256sum dining-linux-x64.tgz > dining-linux-x64.sha256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dining-linux-x64-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/dining-linux-x64.tgz
+            ${{ runner.temp }}/dining-linux-x64.sha256
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error

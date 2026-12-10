@@ -1,0 +1,224 @@
+/* Phone layouts share the existing colour and motion tokens. Desktop stays unchanged. */
+@media (max-width: 680px) {
+  :root {
+    --mobile-gutter: clamp(16px, 4.2vw, 24px);
+    --mobile-rail-height: max(52px, calc(3rem + 4px));
+  }
+
+  main { min-height: 100svh; }
+  .hero {
+    padding: 16px max(var(--mobile-gutter), env(safe-area-inset-right)) 10px max(var(--mobile-gutter), env(safe-area-inset-left));
+  }
+  .hero-heading { gap: 12px; }
+  .brand-logo { width: min(62vw, 224px); }
+  .query-fields { gap: 8px; }
+  .query-fields input { font-weight: 500; }
+  .query-fields button { width: 44px; }
+  .guide-navigation-row { gap: 8px; margin-top: 14px; }
+  .campus-switcher, .view-switcher { height: var(--mobile-rail-height); min-height: 52px; }
+  .view-tab { display: flex; align-items: center; justify-content: center; height: calc(var(--mobile-rail-height) - 8px); padding-inline: 4px; font-size: .9375rem; line-height: 1.25; white-space: normal; text-wrap: balance; }
+  .campus-tab { font-size: .875rem; }
+  .campus-long-label { gap: 2px; }
+
+  /* Search is the primary field; sorting is a quiet, still fully tappable action. */
+  .dining-discovery { margin-top: 12px; }
+  .dining-search-controls { gap: 0; }
+  .dining-search-controls input { min-height: 52px; padding: 12px 12px 12px 38px; }
+  .search-icon { left: 12px; }
+  .dining-search-controls .dining-sort-field { justify-content: flex-end; min-height: 44px; }
+  .dining-search-controls .dining-sort-field > span {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .dining-sort-field .web-select { width: auto; max-width: 100%; }
+  .dining-sort-field .web-select-trigger {
+    min-height: 44px; gap: 8px; padding: 8px 4px 8px 12px;
+    border-color: transparent; border-radius: 8px; background: transparent;
+    color: var(--accent); font-size: .875rem;
+  }
+  .dining-sort-field .web-select-trigger[aria-expanded="true"] { background: var(--accent-soft); }
+  .discovery-feedback { gap: 0 12px; }
+  .discovery-feedback p { margin-top: 4px; }
+  .nearby-open-filter { min-height: 44px; margin-top: 0; }
+  .location-privacy { margin-top: 0; }
+  .web-select-popup { border-radius: 16px; padding: 6px; }
+  .web-select-option { min-height: 48px; gap: 12px; padding: 12px; }
+  .web-select-option > span { min-width: 0; overflow-wrap: anywhere; }
+  .web-select-group { padding: 12px 12px 6px; }
+
+  .results {
+    padding: 20px max(var(--mobile-gutter), env(safe-area-inset-right)) 24px max(var(--mobile-gutter), env(safe-area-inset-left));
+  }
+  .service-update { padding-block: 4px; }
+  .service-update p { line-height: 1.7; }
+  .result-group { margin-top: 24px; }
+  .section-heading { margin-bottom: 8px; }
+  .section-toggle-title { gap: 8px; font-size: 1.375rem; }
+  .section-toggle-meta { flex-direction: row; align-items: center; gap: 10px; font-size: .8125rem; }
+  .section-toggle-label { font-size: .875rem; }
+  .bowl-icon { width: 34px; height: 34px; }
+  .campus-groups { gap: 24px; }
+  .campus-heading { gap: 8px; padding-bottom: 4px; }
+  .campus-heading h3 { font-size: 1.125rem; }
+  .campus-heading .campus-heading-actions { gap: 8px; }
+  .campus-collapse { min-width: 52px; min-height: 44px; justify-content: flex-end; }
+  .hall-card { padding-block: 16px; }
+  .card-copy h3 { font-size: 1.1875rem; line-height: 1.5; }
+  .hall-card-heading h3 { gap: 4px 8px; align-items: baseline; }
+  .hall-card-heading h3 small { font-size: .9375rem; }
+  .hall-map-link { margin-top: -4px; border-radius: 50%; }
+  .hall-map-link svg { width: 20px; height: 20px; }
+  .visitor-mark { font-size: .8125rem; padding: 2px 7px; }
+  .card-copy .schedule { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.75rem), 1fr)); gap: 10px 8px; margin-top: 10px; }
+  .meal-label { font-size: .8125rem; }
+  .meal-hours { font-size: .9375rem; letter-spacing: -.025em; }
+  .inline-note, .visitor-note { font-size: .875rem; line-height: 1.65; }
+  .dish-result { padding-block: 16px; }
+  .dish-result h3 { font-size: 1.25rem; line-height: 1.5; }
+  .dish-place-row { margin-top: 2px; }
+  .dish-place-link { min-height: 44px; line-height: 1.55; }
+  .dish-campus { font-size: .8125rem; }
+  .dish-meta { gap: 6px 12px; font-size: .875rem; }
+  .dish-more { display: block; width: 100%; min-height: 48px; margin-top: 8px; text-align: center; }
+
+  /* Keep map chrome out of the canvas, with room for details and the close target. */
+  .dining-map-section { margin-bottom: 16px; }
+  .map-toggle { min-height: 48px; padding-bottom: 8px; }
+  .map-toggle > span { font-size: 1.1875rem; }
+  .map-toggle > span > svg { width: 22px; height: 22px; }
+  .map-toolbar { gap: 6px; padding-block: 10px; }
+  .map-legend { gap: 6px 12px; font-size: .8125rem; }
+  .map-actions { gap: 8px; }
+  .map-zoom-controls { gap: 8px; }
+  .map-location-button { padding-inline: 0; font-size: .875rem; }
+  .dining-map-canvas { height: clamp(300px, 48svh, 400px); border-radius: 16px; }
+  .dining-map-section .leaflet-popup-content { margin: 16px; }
+  .dining-map-popup { padding-right: 24px; font-size: .875rem; line-height: 1.6; overflow-wrap: anywhere; }
+  .dining-map-popup h4 { margin-bottom: 8px; font-size: 1.0625rem; }
+  .dining-map-popup p { margin-block: 6px; }
+  .dining-map-popup button { display: block; min-height: 44px; margin-top: 4px; text-align: left; }
+  .map-focus-bar { gap: 4px 12px; font-size: .875rem; }
+
+  /* Keep the wheel and its result first; editing stays a separate, quieter section. */
+  .notes-head { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 8px 12px; }
+  .notes-head > div:first-child { min-width: 0; }
+  .notes-head h2 { font-size: 1.5rem; line-height: 1.45; text-wrap: balance; }
+  .notes-head p { font-size: .875rem; }
+  .notes-head-actions { flex-wrap: wrap; justify-content: flex-start; gap: 0 16px; margin: 0; max-width: none; }
+  .notes-head-actions button { font-size: .875rem; padding-inline: 4px; }
+  .sync-panel { margin-top: 20px; }
+  .access-tabs { gap: 24px; margin-top: 0; }
+  .access-tabs button { font-size: .9375rem; }
+  .sync-form { margin-top: 16px; gap: 8px; }
+  .sync-form input { padding-inline: 12px; }
+  .sync-form button { min-width: 64px; padding-inline: 16px; }
+  .notes-layout { margin-top: 24px; }
+  .wheel-card h3 { font-size: 1.375rem; }
+  .wheel-card > p { max-width: 30ch; margin: 6px 0 20px; font-size: .875rem; line-height: 1.6; text-wrap: balance; }
+  .wheel-wrap { width: min(70vw, 264px); }
+  .wheel { border-width: 8px; box-shadow: 0 0 0 1px var(--line-strong), 0 8px 24px #6323390d; }
+  .spin-button { width: min(100%, 280px); min-height: 52px; margin-top: 22px; font-size: 1rem; }
+  .spin-result { max-width: 34ch; margin-top: 0; font-size: .9375rem; }
+  .spin-result strong { margin-block: 5px; font-size: 1.625rem; text-wrap: balance; }
+  .spin-choice-remark { max-width: 30ch; margin-top: 10px; color: var(--muted); font-size: .875rem; line-height: 1.7; text-align: start; white-space: pre-line; }
+  .spin-result .food-availability { margin-top: 10px; }
+  .wheel-dialog { width: calc(100vw - 24px); max-height: calc(100svh - 24px); border-radius: 14px; }
+  .wheel-dialog-head { gap: 12px; padding: 12px 16px; }
+  .wheel-dialog-head h2 { font-size: 1.375rem; }
+  .wheel-dialog-body { max-height: calc(100svh - 104px); padding: 0 16px 20px; }
+  .wheel-dialog .notes-list { grid-template-columns: minmax(0,1fr); }
+  .notes-list-head { margin-top: 24px; padding-top: 16px; }
+  .notes-list-head h3 { font-size: 1.25rem; }
+  .notes-list-toggle { min-height: 48px; }
+  .food-note { padding-block: 16px 8px; }
+  .food-note h4 { font-size: 1.1875rem; line-height: 1.5; }
+  .food-place { font-size: .9375rem; }
+  .food-meta { gap: 6px 10px; line-height: 1.6; }
+  .food-availability { max-width: 100%; font-size: .8125rem; line-height: 1.5; }
+  .food-remark { font-size: .875rem; white-space: pre-line; }
+  .food-actions { gap: 16px; margin-top: 4px; }
+  .food-actions button { padding-inline: 8px; }
+  .notes-editor-section, .owner-access, .owner-access.owner-unlock { margin-top: 24px; padding-top: 20px; }
+  .notes-editor-section > h3, .owner-access-copy h3 { font-size: 1.25rem; line-height: 1.5; }
+  .notes-form, .create-wheel-form, .owner-settings { gap: 16px 12px; }
+  .notes-form textarea { min-height: 104px; }
+  .notes-form input, .notes-form textarea, .create-wheel-form input, .owner-settings input, .unlock-form input {
+    font-size: 1rem; scroll-margin-block: 24px;
+  }
+  .edit-permission { gap: 12px !important; padding-block: 10px; }
+  .edit-permission input { flex: 0 0 20px; width: 20px; height: 20px; min-height: 20px; }
+  .inline-confirm { padding-block: 8px; }
+  .inline-confirm button { min-width: 64px; }
+
+  /* A short mobile questionnaire, with generous choices and an obvious next step. */
+  .food-recommendation { margin-bottom: 24px; }
+  .recommendation-heading { gap: 12px; margin-bottom: 20px; }
+  .recommendation-heading > div { min-width: 0; }
+  .recommendation-heading h2 { font-size: 1.5rem; line-height: 1.45; }
+  .recommendation-heading p { margin-top: 6px; font-size: .875rem; line-height: 1.6; overflow-wrap: anywhere; }
+  .recommendation-heading .ghost-button { padding: 6px 0 6px 8px; min-height: 44px; }
+  .recommendation-scope { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .recommendation-scope > label:not(.recommendation-open) { gap: 6px; font-size: .875rem; }
+  .recommendation-open { font-size: .9375rem; }
+  .recommendation-open input { flex: 0 0 20px; margin: 0; }
+  .recommendation-progress { margin-bottom: 12px; gap: 6px 12px; font-size: .8125rem; }
+  .recommendation-options { gap: 10px 12px; }
+  .recommendation-options button { grid-template-columns: 20px minmax(0,1fr); align-content: start; min-height: 104px; gap: 5px 8px; padding: 16px 10px 16px 8px; }
+  .recommendation-options strong { font-size: 1.125rem; line-height: 1.5; }
+  .recommendation-options small { font-size: .875rem; line-height: 1.55; text-wrap: balance; }
+  .recommendation-option-check { width: 20px; height: 20px; }
+  .recommendation-options button[aria-pressed="true"] .recommendation-option-check { background: var(--accent); color: var(--paper); }
+  .recommendation-actions { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; width: 100%; margin-top: 16px; }
+  .recommendation-actions .save-food { width: 100%; min-width: 0; min-height: 52px; padding: 12px 16px; font-size: 1rem; }
+  .recommendation-actions .ghost-button { min-width: 0; min-height: 44px; white-space: normal; }
+  .recommendation-question .recommendation-actions { grid-template-columns: minmax(0,1fr) minmax(0,1.8fr); }
+  .outside-food-panel .recommendation-question .recommendation-actions > .save-food:first-child { grid-column: 1/-1; }
+  .recommendation-question .recommendation-actions > .ghost-button:last-child { grid-column: 1/-1; }
+  .recommendation-answers { margin-bottom: 16px; }
+  .recommendation-answers button { padding-inline: 14px; max-width: 100%; overflow-wrap: anywhere; }
+  .recommendation-dishes { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .recommendation-count { font-size: .875rem; }
+  .recommendation-dish { padding-block: 16px; }
+  .recommendation-dish h3 { font-size: 1.25rem; line-height: 1.5; }
+  .recommendation-dish-heading { align-items: flex-start; gap: 8px; }
+  .recommendation-favorite { margin-top: -4px; background: var(--accent-soft); }
+  .recommendation-favorite[aria-pressed="true"] { color: var(--accent-deep); }
+  .recommendation-choose { min-height: 44px; margin-top: 8px; padding: 8px 14px; border-radius: 999px; background: var(--accent-soft); font-size: .9375rem; }
+  .recommendation-chosen { font-size: 1rem; overflow-wrap: anywhere; }
+
+  footer {
+    padding: 12px max(var(--mobile-gutter), env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(var(--mobile-gutter), env(safe-area-inset-left));
+    font-size: .8125rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .view-tab { font-size: .875rem; padding-inline: 2px; }
+  .campus-tab { font-size: .8125rem; }
+  .query-fields { grid-template-columns: minmax(0,1fr) minmax(90px,.78fr) 44px; gap: 6px; }
+  .query-fields input { padding-inline: 6px; }
+  .query-weekday { margin-left: 2px; }
+  .section-toggle-meta { gap: 6px; }
+  .section-toggle-title { font-size: 1.25rem; }
+  .notes-head { gap: 8px; }
+  .notes-head h2 { font-size: 1.375rem; }
+  .notes-head-actions { max-width: none; gap: 0 12px; }
+  .notes-form { grid-template-columns: minmax(0,1fr); }
+  .notes-form .full, .notes-form .form-actions { grid-column: 1; }
+  .recommendation-options { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .recommendation-options button { min-height: 78px; padding: 12px 12px 12px 10px; }
+  .recommendation-heading h2 { font-size: 1.375rem; }
+}
+
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .dining-map-canvas { height: clamp(240px, 72svh, 340px); }
+  .wheel-wrap { width: min(42svh, 224px); }
+  .recommendation-scope { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .recommendation-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media (max-width: 680px) and (hover: none) {
+  .hall-map-link:active, .recommendation-favorite:active, .recommendation-choose:active { background: var(--focus); }
+  .view-tab:hover:not([aria-selected="true"]):not([aria-pressed="true"]) { color: var(--tab-ink); }
+  .ghost-button:hover, .edit-food:hover, .delete-food:hover { text-decoration: none; }
+}

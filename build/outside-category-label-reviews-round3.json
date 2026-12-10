@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-06",
+  "principle": "复查整体标签与吃法组合；常见代表吃法不应被过窄的推断排除，吃法中无法判断的属性明确留空。",
+  "sources": {
+    "guilin_cold": "https://epaper.guilinlife.com/glwbh5/glwb/20250723/Articel06001NR.htm",
+    "wonton_cold": "https://www.shhk.gov.cn/xwzx/002008/002008040/20230611/5cdcea58-5050-473e-b0c7-6fec83c62e44.html",
+    "dumpling_soup": "https://www.cnfood.cn/article?id=1607223849396572162",
+    "hubei_soup": "https://wlt.hubei.gov.cn/bmdt/ztzl/zshb/201912/t20191226_1799556.shtml",
+    "hubei_cuisine": "https://swt.hubei.gov.cn/stdt/szsw/202610/t20261005_6027055.shtml",
+    "hubei_noodle": "https://news.hubeidaily.net/pc/z_813497.html",
+    "northwest_noodle": "https://www.ctnews.com.cn/paper/att/202405/14/74c0d4e5-435f-49a0-b10d-bbb7e4852f1e.pdf#page=1",
+    "xinjiang_cuisine": "https://www.xjcbcr.gov.cn/xjcbcr/c115503/202605/f4371b7bd6b24d9896d8664379b0e0f2.shtml",
+    "xinjiang_cold_chicken": "https://xjrb.ts.cn/xjrb/20260806/app_261318.html",
+    "xinjiang_lamb_soup": "https://m.cnr.cn/news/20171128/t20171128_524041530.shtml",
+    "xinjiang_spicy_soup": "https://xj.cnr.cn/2014xjfw/2014xjfwxj/2014xjfw/20140320/t20140320_515119641.shtml",
+    "fish_hotpot": "https://www.visitbeijing.com.cn/article/47QmlSCw2lF",
+    "cold_noodles": "https://www.hz-hospital.com/content/details/id/206170?cid=70",
+    "mild_liangpi": "https://scjg.sjz.gov.cn/attachments/1/202512/15/%E9%99%84%E4%BB%B61%EF%BC%9A2025%E5%B9%B4%E7%9F%B3%E5%AE%B6%E5%BA%84%E5%B8%82%E6%9C%AC%E7%BA%A7%E9%A3%9F%E5%93%81%E5%AE%89%E5%85%A8%E7%9B%91%E7%9D%A3%E6%8A%BD%E6%A3%80%E6%A0%B7%E5%93%81%E4%BF%A1%E6%81%AF%EF%BC%88%E7%AC%AC5%E5%8F%B7%EF%BC%8920251215110937143.pdf?sid=9b81ef91-5a8e-4032-8360-cc516fc777ac#page=73",
+    "milk_tea_sweetness": "https://www.yeyecha.com/faq/"
+  },
+  "decisions": [
+    {
+      "name": "西北菜",
+      "reason": "浆水面是常见的清爽酸辣吃法；辣与清爽不应天然互斥。酸辣清爽吃法是否带汤未做统一判断。",
+      "sources": ["northwest_noodle"],
+      "profiles": [
+        {"flavor_style": ["light"], "broth": ["with"], "spice": ["mild"]},
+        {"flavor_style": ["rich"], "broth": ["with"], "spice": ["mild"]},
+        {"flavor_style": ["rich"], "broth": ["with"], "spice": ["spicy"]},
+        {"flavor_style": ["rich"], "broth": ["without"], "spice": ["mild"]},
+        {"flavor_style": ["rich"], "broth": ["without"], "spice": ["spicy"]},
+        {"flavor_style": ["light"], "broth": ["without"], "spice": ["mild"]},
+        {"flavor_style": ["light"], "broth": [], "spice": ["spicy"]}
+      ]
+    },
+    {
+      "name": "新疆菜",
+      "reason": "羊肉汤、酸辣粉汤和椒麻鸡均有代表性；椒麻鸡可凉着吃，酸辣吃法的浓淡不强行判断。",
+      "sources": ["xinjiang_cuisine", "xinjiang_cold_chicken", "xinjiang_lamb_soup", "xinjiang_spicy_soup"],
+      "set": {"temperature": ["hot", "cold"]},
+      "profiles": [
+        {"temperature": ["hot"], "flavor_style": ["light"], "spice": ["mild"], "broth": ["with", "without"]},
+        {"temperature": ["hot"], "flavor_style": ["rich"], "spice": ["mild"], "broth": ["without"]},
+        {"temperature": ["hot"], "flavor_style": ["rich"], "spice": ["spicy"], "broth": ["without"]},
+        {"temperature": ["hot"], "flavor_style": ["rich"], "spice": ["mild"], "broth": ["with"]},
+        {"temperature": ["hot"], "flavor_style": ["rich"], "spice": ["spicy"], "broth": ["with"]},
+        {"temperature": ["cold"], "flavor_style": [], "spice": ["spicy"], "broth": ["without"]}
+      ],
+      "recommendation_hints": [
+        {"when": {"temperature": ["cold"]}, "description": "可以找凉拌的新疆椒麻鸡"}
+      ]
+    },
+    {
+      "name": "湖北菜",
+      "reason": "排骨藕汤可清甜或浓香；楚菜也有清爽酸辣和鲜辣汤食，不能把带汤与浓郁、辣的组合全部排除。",
+      "sources": ["hubei_soup", "hubei_cuisine", "hubei_noodle"],
+      "profiles": [
+        {"flavor_style": ["light"], "broth": ["with"], "spice": ["mild"]},
+        {"flavor_style": ["light"], "broth": ["without"], "spice": ["mild"]},
+        {"flavor_style": ["rich"], "broth": ["without"], "spice": ["mild"]},
+        {"flavor_style": ["rich"], "broth": ["without"], "spice": ["spicy"]},
+        {"flavor_style": ["rich"], "broth": ["with"], "spice": ["mild"]},
+        {"flavor_style": ["rich"], "broth": ["with"], "spice": ["spicy"]},
+        {"flavor_style": ["light"], "broth": ["with", "without"], "spice": ["spicy"]}
+      ]
+    },
+    {
+      "name": "鱼火锅",
+      "reason": "酸辣鱼锅可以酸辣爽口、汤清不腻；清爽与辣不是互斥标签。",
+      "sources": ["fish_hotpot"],
+      "profiles": [
+        {"flavor_style": ["light"], "spice": ["mild"]},
+        {"flavor_style": ["rich"], "spice": ["mild"]},
+        {"flavor_style": ["rich"], "spice": ["spicy"]},
+        {"flavor_style": ["light"], "spice": ["spicy"]}
+      ]
+    },
+    {
+      "name": "凉面",
+      "reason": "清爽的凉拌面可以按主要调味选择辣或不辣，不能将清爽和不辣视为冲突。",
+      "sources": ["cold_noodles"],
+      "profiles": [
+        {"flavor_style": ["light"], "spice": ["spicy"]},
+        {"flavor_style": ["light"], "spice": ["mild"]},
+        {"flavor_style": ["rich"], "spice": ["mild"]},
+        {"flavor_style": ["rich"], "spice": ["spicy"]}
+      ]
+    },
+    {
+      "name": "凉皮",
+      "reason": "凉皮除了酸辣风味，也有常见的不辣、麻酱等点法；不应将整个类别限定为辣。",
+      "sources": ["mild_liangpi"],
+      "set": {"spice": ["spicy", "mild"]},
+      "recommendation_hints": [
+        {"when": {"spice": ["mild"]}, "description": "可以找凉皮，点不辣的口味"}
+      ]
+    },
+    {
+      "name": "桂林米粉",
+      "reason": "热汤、干拌和桂林夏季常见的凉拌米粉都属于主要吃法；凉拌按不带汤处理。",
+      "sources": ["guilin_cold"],
+      "set": {"temperature": ["hot", "cold"]},
+      "profiles": [
+        {"temperature": ["hot"]},
+        {"temperature": ["cold"], "broth": ["without"]}
+      ],
+      "recommendation_hints": [
+        {"when": {"temperature": ["cold"]}, "description": "有些地方夏天可以找凉拌桂林米粉"}
+      ]
+    },
+    {
+      "name": "馄饨",
+      "reason": "热汤馄饨、红油抄手与江浙沪夏季冷馄饨都是有代表性的吃法；冷馄饨的浓淡和辣度不强行判断。",
+      "sources": ["wonton_cold"],
+      "set": {"temperature": ["hot", "cold"]},
+      "profiles": [
+        {"temperature": ["hot"], "broth": ["with"], "spice": ["mild"], "flavor_style": ["light"]},
+        {"temperature": ["hot"], "broth": ["with"], "spice": ["spicy"], "flavor_style": ["rich"]},
+        {"temperature": ["hot"], "broth": ["without"], "spice": ["spicy"], "flavor_style": ["rich"]},
+        {"temperature": ["hot"], "broth": ["without"], "spice": ["mild"], "flavor_style": ["rich"]},
+        {"temperature": ["cold"], "broth": ["without"], "spice": [], "flavor_style": []}
+      ],
+      "recommendation_hints": [
+        {"when": {"temperature": ["cold"]}, "description": "有些地方夏天可以找凉拌馄饨"}
+      ]
+    },
+    {
+      "name": "饺子",
+      "reason": "普通水饺和西安酸汤水饺分别是不带汤和带汤的代表吃法；酸汤也有辣味。",
+      "sources": ["dumpling_soup"],
+      "set": {"broth": ["without", "with"], "spice": ["mild", "spicy"]},
+      "recommendation_hints": [
+        {"when": {"broth": ["with"]}, "description": "可以找酸汤水饺"}
+      ]
+    },
+    {
+      "name": "奶茶",
+      "reason": "原味鲜奶茶可选择甜味或不额外加糖的主要点法；冷热两种温度都保留。",
+      "sources": ["milk_tea_sweetness"],
+      "set": {"taste": ["sweet", "other"]},
+      "profiles": [
+        {"temperature": ["hot"], "taste": ["sweet"]},
+        {"temperature": ["cold"], "taste": ["sweet"]},
+        {"temperature": ["hot"], "taste": ["other"]},
+        {"temperature": ["cold"], "taste": ["other"]}
+      ],
+      "recommendation_hints": [
+        {"when": {"taste": ["other"]}, "description": "可以找不额外加糖的原味鲜奶茶"}
+      ]
+    }
+  ]
+}

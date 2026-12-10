@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["esnext"],
+    "types": ["@cloudflare/workers-types", "node"]
+  },
+  "include": ["worker/**/*.ts", "db/**/*.ts", "examples/d1/**/*.ts", "types/cloudflare-env.d.ts"],
+  "exclude": ["node_modules", "work", "dist", "out", "coverage", ".wrangler", ".vinext"]
+}
